@@ -156,69 +156,33 @@ window.PROJECTS = [
         "caption": "The bare build on FR4 perfboard"
       },
       {
-        "label": "02, Keys",
-        "text": "A 4×4 keypad works as a D-pad, and a buzzer clicks on every press.",
-        "list": [
-          [
-            "2 · 8",
-            "Up · Down"
-          ],
-          [
-            "4 · 6",
-            "Previous · Next track"
-          ],
-          [
-            "5",
-            "Play / Pause"
-          ],
-          [
-            "A · B",
-            "Volume up · down"
-          ],
-          [
-            "D",
-            "Bluetooth / SD card"
-          ],
-          [
-            "*",
-            "Menu"
-          ],
-          [
-            "1",
-            "Visualiser"
-          ]
-        ]
+        "label": "02, System",
+        "text": "Music comes from a phone over Bluetooth or from WAV files on a microSD card, one source at a time. The ESP32 passes it to the DAC, which drives the earphones.",
+        "image": 3,
+        "caption": "Signal path"
       },
       {
-        "label": "03, Inside",
+        "label": "03, Wiring",
         "text": "Sharing one ESP32 between the display, SD card, DAC and keypad caused SPI conflicts and memory crashes until the OLED and SD reader moved to other pins.",
-        "list": [
-          [
-            "Controller",
-            "ESP32, 38-pin"
-          ],
-          [
-            "Audio",
-            "PCM5102A DAC, 16-bit / 44.1 kHz"
-          ],
-          [
-            "Display",
-            "0.96\" SSD1306 OLED"
-          ],
-          [
-            "Storage",
-            "microSD"
-          ],
-          [
-            "Chassis",
-            "Two FR4 perfboards on nylon standoffs"
-          ]
-        ]
+        "image": 4,
+        "caption": "Pins as set in the firmware"
+      },
+      {
+        "label": "04, Display",
+        "text": "A 0.96\" OLED with three screens. The menu can switch it off for listening in the dark.",
+        "image": 5,
+        "caption": "Player, visualiser and menu"
+      },
+      {
+        "label": "05, Keys",
+        "text": "A 4×4 keypad works as a D-pad, and a buzzer clicks on every press. Six keys are still free.",
+        "image": 6,
+        "caption": "Key map"
       },
       {
         "image": 2,
         "caption": "Product label",
-        "label": "04, Next",
+        "label": "06, Next",
         "text": "A Li-Po battery without charger noise in the audio, a synth mode, and a printed case."
       }
     ],
