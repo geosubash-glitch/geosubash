@@ -37,6 +37,7 @@ const SOURCES = {
   "daybook": "daybook",
   "minecraft": "minecraft",
   "skyra": "skyra",
+  "expedition": "plate-frame",
 };
 
 // Projects whose face image isn't ready yet: crop the cover from the top of

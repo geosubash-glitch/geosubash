@@ -254,6 +254,19 @@ window.PROJECTS = [
     links: {},
   },
   {
+    slug: "plate-frame",
+    other: true,      // listed under Archive, not on the home strip
+    title: "Plate Frame",
+    subtitle: "Motorcycle luggage system for expeditions",
+    year: "2026",
+    category: "Product Design",
+    tags: ["Product design", "Automotive", "Mobility"],
+    summary: [
+      "A luggage system for the Royal Enfield Himalayan 450 that lets a rider carry, organise and reach a five to seven day expedition kit without bags. Items lock straight onto plates fitted to one frame on the bike, and at camp the frame becomes part of the camp.",
+    ],
+    links: {},
+  },
+  {
     slug: "skyra",
     other: true,      // listed under Archive, not on the home strip
     title: "Skyra",

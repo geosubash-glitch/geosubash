@@ -607,5 +607,305 @@ window.ASSETS = {
       }
     ],
     "gallery": []
+  },
+  "plate-frame": {
+    "cover": "assets/web/plate-frame/cover.webp?v=c2db5aab",
+    "slides": [
+      {
+        "src": "assets/web/plate-frame/slide-01.webp?v=343d6540",
+        "w": 1920,
+        "h": 1080,
+        "part": 1
+      },
+      {
+        "src": "assets/web/plate-frame/slide-02.webp?v=f49d5a7f",
+        "w": 1920,
+        "h": 1080,
+        "part": 2
+      },
+      {
+        "src": "assets/web/plate-frame/slide-03.webp?v=41e3bf1c",
+        "w": 1920,
+        "h": 1080,
+        "part": 3
+      },
+      {
+        "src": "assets/web/plate-frame/slide-04.webp?v=1e872104",
+        "w": 1920,
+        "h": 1380,
+        "part": 4
+      },
+      {
+        "src": "assets/web/plate-frame/slide-05.webp?v=70dc038e",
+        "w": 1920,
+        "h": 1380,
+        "part": 5
+      },
+      {
+        "src": "assets/web/plate-frame/slide-06.webp?v=dfaec413",
+        "w": 1920,
+        "h": 1380,
+        "part": 6
+      },
+      {
+        "src": "assets/web/plate-frame/slide-07.webp?v=81ea41f1",
+        "w": 1920,
+        "h": 1080,
+        "part": 7
+      },
+      {
+        "src": "assets/web/plate-frame/slide-08.webp?v=2c52dd1b",
+        "w": 1920,
+        "h": 1080,
+        "part": 8
+      },
+      {
+        "src": "assets/web/plate-frame/slide-09.webp?v=e7f408f3",
+        "w": 1920,
+        "h": 1380,
+        "part": 9
+      },
+      {
+        "src": "assets/web/plate-frame/slide-10.webp?v=27d86d81",
+        "w": 1920,
+        "h": 1080,
+        "part": 10
+      },
+      {
+        "src": "assets/web/plate-frame/slide-11.webp?v=324a2f4e",
+        "w": 1920,
+        "h": 1080,
+        "part": 11
+      },
+      {
+        "src": "assets/web/plate-frame/slide-12.webp?v=8c038057",
+        "w": 1920,
+        "h": 1080,
+        "part": 12
+      },
+      {
+        "src": "assets/web/plate-frame/slide-13.webp?v=081a9e5d",
+        "w": 1920,
+        "h": 1080,
+        "part": 13
+      },
+      {
+        "src": "assets/web/plate-frame/slide-14.webp?v=1dc1f508",
+        "w": 1920,
+        "h": 1080,
+        "part": 14
+      },
+      {
+        "src": "assets/web/plate-frame/slide-15.webp?v=4e67d1fb",
+        "w": 1920,
+        "h": 1380,
+        "part": 15
+      },
+      {
+        "src": "assets/web/plate-frame/slide-16.webp?v=7e7fde04",
+        "w": 1920,
+        "h": 1380,
+        "part": 16
+      },
+      {
+        "src": "assets/web/plate-frame/slide-17.webp?v=4a58e8f8",
+        "w": 1920,
+        "h": 1080,
+        "part": 17
+      },
+      {
+        "src": "assets/web/plate-frame/slide-18.webp?v=65568dab",
+        "w": 1920,
+        "h": 1080,
+        "part": 18
+      },
+      {
+        "src": "assets/web/plate-frame/slide-19.webp?v=150d5234",
+        "w": 1920,
+        "h": 1080,
+        "part": 19
+      },
+      {
+        "src": "assets/web/plate-frame/slide-20.webp?v=417acd59",
+        "w": 1920,
+        "h": 1080,
+        "part": 20
+      },
+      {
+        "src": "assets/web/plate-frame/slide-21.webp?v=3c5992d8",
+        "w": 1920,
+        "h": 1080,
+        "part": 21
+      },
+      {
+        "src": "assets/web/plate-frame/slide-22.webp?v=a79674cd",
+        "w": 1920,
+        "h": 1080,
+        "part": 22
+      },
+      {
+        "src": "assets/web/plate-frame/slide-23.webp?v=3641dcf6",
+        "w": 1920,
+        "h": 1080,
+        "part": 23
+      },
+      {
+        "src": "assets/web/plate-frame/slide-24.webp?v=1ee6b744",
+        "w": 1920,
+        "h": 1080,
+        "part": 24
+      },
+      {
+        "src": "assets/web/plate-frame/slide-25.webp?v=5ae57077",
+        "w": 1920,
+        "h": 1080,
+        "part": 25
+      },
+      {
+        "src": "assets/web/plate-frame/slide-26.webp?v=0f3f03c3",
+        "w": 1920,
+        "h": 1080,
+        "part": 26
+      },
+      {
+        "src": "assets/web/plate-frame/slide-27.webp?v=fbaa3616",
+        "w": 1920,
+        "h": 1080,
+        "part": 27
+      },
+      {
+        "src": "assets/web/plate-frame/slide-28.webp?v=3f6c3b5b",
+        "w": 1920,
+        "h": 1080,
+        "part": 28
+      },
+      {
+        "src": "assets/web/plate-frame/slide-29.webp?v=ecfafff8",
+        "w": 1920,
+        "h": 1080,
+        "part": 29
+      },
+      {
+        "src": "assets/web/plate-frame/slide-30.webp?v=482c2cf2",
+        "w": 1920,
+        "h": 1380,
+        "part": 30
+      },
+      {
+        "src": "assets/web/plate-frame/slide-31.webp?v=fa1b7820",
+        "w": 1920,
+        "h": 1080,
+        "part": 31
+      },
+      {
+        "src": "assets/web/plate-frame/slide-32.webp?v=eb34e306",
+        "w": 1920,
+        "h": 1080,
+        "part": 32
+      },
+      {
+        "src": "assets/web/plate-frame/slide-33.webp?v=b6cdb181",
+        "w": 1920,
+        "h": 1080,
+        "part": 33
+      },
+      {
+        "src": "assets/web/plate-frame/slide-34.webp?v=db61fc3a",
+        "w": 1920,
+        "h": 1080,
+        "part": 34
+      },
+      {
+        "src": "assets/web/plate-frame/slide-35.webp?v=1f0dad55",
+        "w": 1920,
+        "h": 1080,
+        "part": 35
+      },
+      {
+        "src": "assets/web/plate-frame/slide-36.webp?v=a7f3fd98",
+        "w": 1920,
+        "h": 1080,
+        "part": 36
+      },
+      {
+        "src": "assets/web/plate-frame/slide-37.webp?v=19a1481d",
+        "w": 1920,
+        "h": 1080,
+        "part": 37
+      },
+      {
+        "src": "assets/web/plate-frame/slide-38.webp?v=891584c4",
+        "w": 1920,
+        "h": 1080,
+        "part": 38
+      },
+      {
+        "src": "assets/web/plate-frame/slide-39.webp?v=0427d96b",
+        "w": 1920,
+        "h": 1080,
+        "part": 39
+      },
+      {
+        "src": "assets/web/plate-frame/slide-40.webp?v=9faf6145",
+        "w": 1920,
+        "h": 1080,
+        "part": 40
+      },
+      {
+        "src": "assets/web/plate-frame/slide-41.webp?v=52282dfb",
+        "w": 1920,
+        "h": 1080,
+        "part": 41
+      },
+      {
+        "src": "assets/web/plate-frame/slide-42.webp?v=44bcd9e1",
+        "w": 1920,
+        "h": 1080,
+        "part": 42
+      },
+      {
+        "src": "assets/web/plate-frame/slide-43.webp?v=6a35c798",
+        "w": 1920,
+        "h": 1080,
+        "part": 43
+      },
+      {
+        "src": "assets/web/plate-frame/slide-44.webp?v=ab96562d",
+        "w": 1920,
+        "h": 1080,
+        "part": 44
+      },
+      {
+        "src": "assets/web/plate-frame/slide-45.webp?v=337b8e37",
+        "w": 1920,
+        "h": 1080,
+        "part": 45
+      },
+      {
+        "src": "assets/web/plate-frame/slide-46.webp?v=b7e3065d",
+        "w": 1920,
+        "h": 1080,
+        "part": 46
+      },
+      {
+        "src": "assets/web/plate-frame/slide-47.webp?v=f970f323",
+        "w": 1920,
+        "h": 1080,
+        "part": 47
+      },
+      {
+        "src": "assets/web/plate-frame/slide-48.webp?v=648c1a33",
+        "w": 1920,
+        "h": 1080,
+        "part": 48
+      },
+      {
+        "src": "assets/web/plate-frame/slide-49.webp?v=7413665e",
+        "w": 1920,
+        "h": 1080,
+        "part": 49
+      }
+    ],
+    "gallery": []
   }
 };
