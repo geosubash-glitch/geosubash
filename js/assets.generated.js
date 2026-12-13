@@ -370,7 +370,16 @@ window.ASSETS = {
   },
   "audio-deck": {
     "cover": "assets/web/audio-deck/cover.webp?v=e4153f24",
-    "slides": [],
+    "slides": [
+      {
+        "src": "assets/web/audio-deck/slide-01.mp4?v=fced32c0",
+        "w": 1728,
+        "h": 1080,
+        "video": true,
+        "part": 1,
+        "webm": "assets/web/audio-deck/slide-01.webm?v=d142ebe4"
+      }
+    ],
     "gallery": [
       {
         "src": "assets/web/audio-deck/gallery-01.webp?v=54309a96",
