@@ -386,6 +386,26 @@ window.ASSETS = {
         "src": "assets/web/audio-deck/gallery-03.webp?v=2d3f3d68",
         "w": 1600,
         "h": 1410
+      },
+      {
+        "src": "assets/web/audio-deck/gallery-04.webp?v=059336a2",
+        "w": 1600,
+        "h": 860
+      },
+      {
+        "src": "assets/web/audio-deck/gallery-05.webp?v=679a04c9",
+        "w": 1600,
+        "h": 1000
+      },
+      {
+        "src": "assets/web/audio-deck/gallery-06.webp?v=3c32e1a2",
+        "w": 1600,
+        "h": 500
+      },
+      {
+        "src": "assets/web/audio-deck/gallery-07.webp?v=48e45302",
+        "w": 1600,
+        "h": 1060
       }
     ]
   },
