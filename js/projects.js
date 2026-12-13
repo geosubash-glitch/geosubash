@@ -180,9 +180,21 @@ window.PROJECTS = [
         "caption": "Key map"
       },
       {
+        "label": "06, Navigation",
+        "text": "The D-pad keys only act on the player and the menu. 1, *, A, B and D work from any screen. Sleep screen turns the display off and nothing turns it back on short of a restart, which still needs fixing.",
+        "image": 7,
+        "caption": "How the screens connect"
+      },
+      {
+        "label": "07, Synth mode",
+        "text": "Not built yet. The plan: the twelve keys from 1 to # become one octave, with the sharps shaded like black keys, and the letter column changes octave, cycles the waveform and exits.",
+        "image": 8,
+        "caption": "Proposed key map and screen"
+      },
+      {
         "image": 2,
         "caption": "Product label",
-        "label": "06, Next",
+        "label": "08, Next",
         "text": "A Li-Po battery without charger noise in the audio, a synth mode, and a printed case."
       }
     ],
