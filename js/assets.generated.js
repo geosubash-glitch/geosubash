@@ -402,19 +402,29 @@ window.ASSETS = {
         "h": 860
       },
       {
-        "src": "assets/web/audio-deck/gallery-05.webp?v=679a04c9",
+        "src": "assets/web/audio-deck/gallery-05.webp?v=5edb5255",
         "w": 1600,
         "h": 1000
       },
       {
-        "src": "assets/web/audio-deck/gallery-06.webp?v=3c32e1a2",
+        "src": "assets/web/audio-deck/gallery-06.webp?v=c3d0eead",
         "w": 1600,
         "h": 500
       },
       {
-        "src": "assets/web/audio-deck/gallery-07.webp?v=48e45302",
+        "src": "assets/web/audio-deck/gallery-07.webp?v=e541f768",
         "w": 1600,
         "h": 1060
+      },
+      {
+        "src": "assets/web/audio-deck/gallery-08.webp?v=1aede50a",
+        "w": 1600,
+        "h": 1000
+      },
+      {
+        "src": "assets/web/audio-deck/gallery-09.webp?v=a67023b3",
+        "w": 1600,
+        "h": 960
       }
     ]
   },
