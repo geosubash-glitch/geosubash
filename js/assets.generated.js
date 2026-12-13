@@ -648,7 +648,7 @@ window.ASSETS = {
     "gallery": []
   },
   "plate-frame": {
-    "cover": "assets/web/plate-frame/cover.webp?v=c2db5aab",
+    "cover": "assets/web/plate-frame/cover.webp?v=83e5bd34",
     "slides": [
       {
         "src": "assets/web/plate-frame/slide-01.webp?v=343d6540",
@@ -945,6 +945,17 @@ window.ASSETS = {
         "part": 49
       }
     ],
-    "gallery": []
+    "gallery": [
+      {
+        "src": "assets/web/plate-frame/gallery-01.webp?v=ff649ef0",
+        "w": 1600,
+        "h": 2844
+      },
+      {
+        "src": "assets/web/plate-frame/gallery-02.webp?v=8f135b71",
+        "w": 1600,
+        "h": 2844
+      }
+    ]
   }
 };
