@@ -240,6 +240,8 @@ window.PROJECTS = [
     summary: [
       "A luggage system for the Royal Enfield Himalayan 450 that lets a rider carry, organise and reach a five to seven day expedition kit without bags. Items lock straight onto plates fitted to one frame on the bike, and at camp the frame becomes part of the camp.",
     ],
+    // image numbers index the gallery (0 = render-01.png)
+    story: [{ images: [0, 1], caption: "Front and rear plates on the bike" }],
     links: {},
   },
   {
