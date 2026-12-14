@@ -351,7 +351,7 @@ img, video { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: no
 .no-flexgap .bar > * + * { margin-left: 48px; }
 .no-flexgap .bar > .name + * { margin-left: 0; }
 .no-flexgap .track > * + * { margin-left: var(--gap); }
-.no-flexgap .tile > .label > * + *, .no-flexgap .card .label > * + * { margin-left: 8px; }
+.no-flexgap .tile > .label .n, .no-flexgap .card .label .n { margin-right: 8px; }
 .no-flexgap .info > * + * { margin-top: 10px; }
 .no-flexgap .case .facts a.plink svg { margin-right: 8px; }
 .no-flexgap .chips li { margin: 0 8px 8px 0; }
@@ -360,3 +360,22 @@ img, video { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: no
 .no-flexgap #links > * + * { margin-left: 18px; }
 .lite .grain { animation: none; }
 .lite * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+/* TV (.lite): read from across a room. Bigger reading sizes, a margin clear of the screen edge,
+   and a clear mark on whatever the remote is on. Only widths of 1200px and up, so it never hits a phone. */
+@media (min-width: 1200px) {
+  .lite { --pad: 56px; --gap: 28px; }
+  .lite .bar { padding-top: 32px; }
+  .lite .label, .lite .bar, .lite .foot { font-size: 22px; }
+  .lite .info { width: 380px; }
+  .lite .info-sub { font-size: 24px; }
+  .lite .info-text { font-size: 21px; }
+  .lite .info-meta { font-size: 17px; }
+  .lite .home-foot { font-size: 18px; padding-bottom: 32px; }
+  .lite .case .intro, .lite .case .facts, .lite .chapter .text, .lite .board-note .text, .lite .plain { font-size: 23px; }
+  .lite .chips li { font-size: 17px; padding: 7px 12px 6px; }
+  .lite .card-sub { font-size: 20px; }
+  .lite a:focus { outline: 3px solid var(--ink); outline-offset: 6px; }
+  .lite .tile:focus { outline: none; }
+  .lite .tile:focus .frame { outline: 4px solid var(--ink); outline-offset: 6px; }
+}
