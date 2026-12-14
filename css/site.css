@@ -359,6 +359,10 @@ img, video { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: no
 .no-flexgap .ends > * + * { margin-left: 24px; }
 .no-flexgap #links > * + * { margin-left: 18px; }
 .lite .grain { animation: none; }
+.lite .tile > .label { mix-blend-mode: normal; }
+/* without the blend, names sit on a small dark tab so they read on light covers too */
+.lite .tile > .label > span { background: var(--bg); padding: 3px 7px 2px; }
+.lite .tile .pan, .lite .pool { will-change: auto; }
 .lite * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 
 /* TV (.lite): read from across a room. Bigger reading sizes, a margin clear of the screen edge,

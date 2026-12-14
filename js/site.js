@@ -622,12 +622,13 @@
           if (start > span + 100 || start + geo[i].len < -100) return;
           const step = Math.round(blur * 2) / 2;
           const dim = Math.min(1, step / 6) * .55;
-          put(frames[i], "filter", step ? `${lite ? "" : `blur(${step}px) `}brightness(${(1 - dim).toFixed(2)})` : "");
+          if (lite) put(frames[i], "opacity", step ? (1 - dim).toFixed(2) : "");
+          else put(frames[i], "filter", step ? `blur(${step}px) brightness(${(1 - dim).toFixed(2)})` : "");
           // the name sits a little in front of the picture, nearer the lens, so it goes less soft
           if (labels[i] && !lite) put(labels[i], "filter", step ? `blur(${(Math.round(step * .7) / 2)}px)` : "");
         });
       }
-      if (!reducedMotion) {
+      if (!reducedMotion && !lite) {
         const span = vertical ? innerHeight : innerWidth;
         tiles.forEach((t, i) => {
           const start = geo[i].at + offset;
@@ -762,7 +763,7 @@
     grain.className = "grain";
     grain.setAttribute("aria-hidden", "true");
     grain.style.backgroundImage = `url(${tile.toDataURL()})`;
-    document.body.append(grain);
+    if (!lite) document.body.append(grain);
 
     const bg = document.createElement("div");
     bg.className = "bg";
@@ -790,7 +791,7 @@
         place(warm, 35 + Math.sin(phase * .7 - push) * 28, 35 + Math.cos(phase * .5 + push * .5) * 18, scale, glow);
         place(cool, 65 + Math.cos(phase * .6 + 2 - push * .8) * 28, 68 + Math.sin(phase * .45 + 1 + push * .4) * 16, scale, glow);
       }
-      if (!reducedMotion) requestAnimationFrame(tick);
+      if (!reducedMotion && !lite) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   }
