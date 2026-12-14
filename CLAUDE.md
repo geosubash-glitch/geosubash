@@ -17,6 +17,7 @@
   layer over the page. Home is a looping strip (vertical on phones) with an intro that deals cards
   from a pile on white; resting a card brings it into focus with a short note beside it.
   "Get in touch" scrambles into the email on hover.
+- Old browsers: the deploy step rewrites js/*.js for Chrome 68 (LG webOS TVs); CSS keeps fallbacks at the end of css/site.css.
 - Motion: only the four lengths in css/site.css (`--t-fast/base/slow/calm`) and two curves (`--ease` for moves,
   `--ease-out` for things arriving). New animations must use them.
 - Work in progress lives in `window.ONGOING` (js/projects.js): listed under Archive,
