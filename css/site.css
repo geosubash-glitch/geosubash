@@ -27,7 +27,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.4 var(-
 body.is-white { --bg: #fff; --ink: #111; --mute: #75716a; --panel: #f1f1f1; --line: #e2e2e2; }
 /* live colour behind everything (driven from v3.js), and one grain layer over the whole page */
 body { isolation: isolate; }
-.bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; transition: opacity var(--t-calm) ease; }
+.bg { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: -1; overflow: hidden; pointer-events: none; transition: opacity var(--t-calm) ease; }
 .pool { position: absolute; left: 0; top: 0; width: 77vmax; height: 62vmax; opacity: 0; will-change: transform, opacity; }
 .pool.warm { background: radial-gradient(closest-side, rgb(120 72 38), rgb(120 72 38 / 0)); }
 .pool.cool { background: radial-gradient(closest-side, rgb(38 62 104), rgb(38 62 104 / 0)); }
@@ -37,7 +37,7 @@ body.is-white .grain { opacity: .5; }
 body:not(.home) .grain { z-index: -1; }
 .grain {
   position: fixed;
-  inset: -120px;
+  top: -120px; right: -120px; bottom: -120px; left: -120px;
   z-index: 100;
   pointer-events: none;
   background-size: 130px;
@@ -93,7 +93,7 @@ body.home .foot { display: none; }
 body.home #view { touch-action: none; }
 
 .strip {
-  --h: clamp(260px, calc(100svh - 212px), 820px);
+  --h: clamp(260px, calc(100vh - 212px), 820px);
   --w: calc(var(--h) * .91);
   --gap: var(--pad);
   position: relative;
@@ -275,7 +275,7 @@ body.home #view { touch-action: none; }
   .label, .foot { font-size: 12px; }
   .cards { grid-template-columns: 1fr; }
   /* the cards run top to bottom behind the header and loop */
-  body.home .strip { position: fixed; inset: 0; margin: 0; padding: 0; overflow: clip; --w: 84vw; --h: 105vw; }
+  body.home .strip { position: fixed; top: 0; right: 0; bottom: 0; left: 0; margin: 0; padding: 0; overflow: hidden; overflow: clip; --w: 84vw; --h: 105vw; }
   body.home .track { flex-direction: column; align-items: center; padding: 0; }
   .info { top: calc(100% + 14px); left: 0; width: 100%; transform: translateY(-10px); gap: 6px; }
   .info-sub { font-size: 13px; }
@@ -335,3 +335,26 @@ body.home #view { touch-action: none; }
 
 /* project images and clips can't be dragged out or long-pressed to save */
 img, video { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: none; }
+
+/* older browsers (TV browsers such as LG webOS run an old Chrome engine) */
+@supports (height: 100svh) {
+  .strip { --h: clamp(260px, calc(100svh - 212px), 820px); }
+}
+@supports not (grid-template-columns: subgrid) {
+  .meta, .chapter, .row { grid-template-columns: repeat(4, 1fr); column-gap: var(--gap); }
+}
+@supports not (aspect-ratio: 1) {
+  .card-img { position: relative; height: 0; padding-top: 75%; }
+  .card-img img, .card-img .card-empty { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+}
+/* flex gap arrived late (Chrome 84); site.js adds .no-flexgap where it is missing */
+.no-flexgap .bar > * + * { margin-left: 48px; }
+.no-flexgap .bar > .name + * { margin-left: 0; }
+.no-flexgap .track > * + * { margin-left: var(--gap); }
+.no-flexgap .tile > .label > * + *, .no-flexgap .card .label > * + * { margin-left: 8px; }
+.no-flexgap .info > * + * { margin-top: 10px; }
+.no-flexgap .case .facts a.plink svg { margin-right: 8px; }
+.no-flexgap .chips li { margin: 0 8px 8px 0; }
+.no-flexgap .pics > * + * { margin-left: 8px; }
+.no-flexgap .ends > * + * { margin-left: 24px; }
+.no-flexgap #links > * + * { margin-left: 18px; }

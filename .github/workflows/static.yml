@@ -33,6 +33,13 @@ jobs:
         uses: actions/checkout@v4
       # Browsers keep the CSS/JS for a while, so give every deploy its own version:
       # src="js/main.js" -> src="js/main.js?v=<commit>" in each page, so visitors always get the new files.
+      # TV browsers (LG webOS) and other old Chrome engines can't read newer JavaScript such as ?. and ??,
+      # so the published scripts are rewritten for Chrome 68. The source in the repo stays as written.
+      - name: Make scripts work in older browsers
+        run: |
+          for f in js/*.js; do
+            npx --yes esbuild@0.24.2 "$f" --target=chrome68 --outfile="$f.tmp" --log-level=warning && mv "$f.tmp" "$f"
+          done
       - name: Leave source-only files out of the site
         run: rm -rf CLAUDE.md .claude tools raw
       - name: Stamp asset versions

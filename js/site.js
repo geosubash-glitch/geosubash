@@ -5,6 +5,14 @@
   const view = document.getElementById("view");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // TV browsers (LG webOS) run an old Chrome engine without flex gap: css/site.css swaps in margins
+  const probe = document.createElement("div");
+  probe.style.cssText = "display:flex;flex-direction:column;row-gap:1px;position:absolute;visibility:hidden";
+  probe.append(document.createElement("div"), document.createElement("div"));
+  document.body.append(probe);
+  if (probe.scrollHeight !== 1) document.documentElement.classList.add("no-flexgap");
+  probe.remove();
+
   // where to centre each cover when it is cropped to a tall frame on the home strip,
   const FOCUS = { "patient-transfers": 46, anchor: 50, rebrush: 36, lapcare: 50, "audio-deck": 45, "creta-cmf": 76 };
   // and how far down to centre it in the wide banner on its project page
