@@ -12,6 +12,9 @@
   document.body.append(probe);
   if (probe.scrollHeight !== 1) document.documentElement.classList.add("no-flexgap");
   probe.remove();
+  // TVs have slow processors: keep the motion, drop the costly blur and moving grain
+  const lite = /Web0S|webOS|SMART-TV|SmartTV|Tizen|NetCast|HbbTV/i.test(navigator.userAgent);
+  if (lite) document.documentElement.classList.add("lite");
 
   // where to centre each cover when it is cropped to a tall frame on the home strip,
   const FOCUS = { "patient-transfers": 46, anchor: 50, rebrush: 36, lapcare: 50, "audio-deck": 45, "creta-cmf": 76 };
@@ -619,9 +622,9 @@
           if (start > span + 100 || start + geo[i].len < -100) return;
           const step = Math.round(blur * 2) / 2;
           const dim = Math.min(1, step / 6) * .55;
-          put(frames[i], "filter", step ? `blur(${step}px) brightness(${(1 - dim).toFixed(2)})` : "");
+          put(frames[i], "filter", step ? `${lite ? "" : `blur(${step}px) `}brightness(${(1 - dim).toFixed(2)})` : "");
           // the name sits a little in front of the picture, nearer the lens, so it goes less soft
-          if (labels[i]) put(labels[i], "filter", step ? `blur(${(Math.round(step * .7) / 2)}px)` : "");
+          if (labels[i] && !lite) put(labels[i], "filter", step ? `blur(${(Math.round(step * .7) / 2)}px)` : "");
         });
       }
       if (!reducedMotion) {

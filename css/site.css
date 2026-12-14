@@ -358,3 +358,5 @@ img, video { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: no
 .no-flexgap .pics > * + * { margin-left: 8px; }
 .no-flexgap .ends > * + * { margin-left: 24px; }
 .no-flexgap #links > * + * { margin-left: 18px; }
+.lite .grain { animation: none; }
+.lite * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
