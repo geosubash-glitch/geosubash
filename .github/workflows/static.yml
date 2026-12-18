@@ -40,12 +40,25 @@ jobs:
           for f in js/*.js; do
             npx --yes esbuild@0.24.2 "$f" --target=chrome68 --outfile="$f.tmp" --log-level=warning && mv "$f.tmp" "$f"
           done
+      # Each recording's picture of its sound, made from the audio file (the audio itself is not touched).
+      - name: Make spectrograms for /sounds
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          mkdir -p sounds/spectrograms
+          for f in sounds/audio/*; do
+            [ -f "$f" ] && [ "$(basename "$f")" != ".gitkeep" ] || continue
+            id=$(basename "${f%.*}")
+            ffmpeg -v error -y -i "$f" -lavfi "showspectrumpic=s=1600x240:legend=0:mode=combined:scale=log,format=gray" -frames:v 1 "sounds/spectrograms/$id.png" || echo "::warning::No spectrogram for $f"
+          done
+          size=$(du -sb --exclude=.git . | cut -f1)
+          echo "Site size: $((size / 1048576)) MB"
+          [ "$size" -lt 751619276 ] || echo "::warning::The site is $((size / 1048576)) MB; GitHub Pages allows 1 GB. Move audio to other storage (audioBase in data/sounds.json)."
       - name: Leave source-only files out of the site
         run: rm -rf CLAUDE.md .claude tools raw
       - name: Stamp asset versions
         run: |
           v="${GITHUB_SHA::7}"
-          for f in index.html admin.html; do
+          for f in index.html admin.html sounds/index.html sounds/admin.html; do
             [ -f "$f" ] || continue
             sed -i -E "s#(src=\"[^\"?:]+\.js)\"#\1?v=$v\"#g; s#(href=\"[^\"?:]+\.css)\"#\1?v=$v\"#g" "$f"
           done
