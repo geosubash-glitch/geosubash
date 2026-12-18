@@ -119,7 +119,7 @@
       if (repo && repo.permissions && repo.permissions.push === false) throw new Error(friendly(403));
       // check the passkey can really write, here rather than at the first upload
       // (a tiny unattached blob; it changes nothing on the site)
-      await gh("/git/blobs", { method: "POST", body: { content: "", encoding: "utf-8" } });
+      await gh("/git/blobs", { method: "POST", body: { content: "check", encoding: "utf-8" } });
       list = (await readData()).sounds;
       store.set(token);
       $("key-box").hidden = true;
