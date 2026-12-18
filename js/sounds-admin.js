@@ -31,7 +31,7 @@
   // ---------- GitHub ----------
   function friendly(code, msg) {
     if (code === 401) return "The passkey didn't work. Check it was copied in full, or make a new one.";
-    if (code === 403 || code === 404) return "This passkey can't change the sounds. It needs Contents: read and write on the geosubash repository.";
+    if (code === 403 || code === 404) return "This passkey can only read, not save. On GitHub, edit the token: Repository access must include geosubash, and under Permissions set Contents to Read and write. Then paste it again.";
     if (code === 413) return "The file is too big to upload.";
     if (!code) return "No connection. Check the internet and try again.";
     return `GitHub said: ${msg || code}`;
@@ -117,6 +117,9 @@
     try {
       const repo = await gh("");
       if (repo && repo.permissions && repo.permissions.push === false) throw new Error(friendly(403));
+      // check the passkey can really write, here rather than at the first upload
+      // (a tiny unattached blob; it changes nothing on the site)
+      await gh("/git/blobs", { method: "POST", body: { content: "", encoding: "utf-8" } });
       list = (await readData()).sounds;
       store.set(token);
       $("key-box").hidden = true;
