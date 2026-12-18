@@ -74,7 +74,7 @@ vec3 diffraction(vec2 rel, vec3 P, vec3 V){
   float spread = exp(-ut*ut/.012);
   vec3 c = vec3(0.);
   for (int n = 1; n <= 3; n++) c += spectral(1600.*ur/float(n)) / float(n);
-  return c * spread * Lcol() * .9;
+  return c * spread * Lcol() * .5;
 }
 
 // ---- 7-segment readout ----
@@ -203,8 +203,6 @@ vec3 shadeDisc(vec3 P, vec3 V, vec2 rel, float r, float zd, out float pass){
   }
   // aluminium layer behind the polycarbonate: mirror + diffraction
   vec3 mirror = env(reflect(-V, N), .03)*vec3(.86, .87, .88) + diffraction(rel, P, V)*sh;
-  // faint rings where the data ends / tracks change density
-  mirror *= .94 + .06*sin(r*900.);
   float printed = 0.;
   vec3 ink = vec3(0.);
   if (r > .385){

@@ -87,11 +87,12 @@
     const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
     if (k < 0.5) {
       const e = ease(k * 2);
-      S.discZ = Math.sin(Math.min(1, e * 1.6) * Math.PI / 2) * 0.55; S.offX = e * 3.6;
+      S.discZ = Math.sin(Math.min(1, e * 1.6) * Math.PI / 2) * 0.55; S.offX = e * 3.6 * swap.dir;
     } else {
-      if (!swap.loaded) { swap.loaded = true; swap.apply(); }
+      if (!swap.loaded) { swap.loaded = true; swap.ready = false; const sw = swap; Promise.resolve(sw.apply()).then(() => { sw.ready = true; }); }
+      if (!swap.ready) { swap.t0 = now - SWAP_MS * 0.5; S.discZ = 0.55; S.offX = -3.6 * swap.dir; return; }
       const e = ease((k - 0.5) * 2);
-      S.discZ = Math.sin(Math.min(1, (1 - e) * 1.6) * Math.PI / 2) * 0.55; S.offX = -3.6 * (1 - e);
+      S.discZ = Math.sin(Math.min(1, (1 - e) * 1.6) * Math.PI / 2) * 0.55; S.offX = -3.6 * (1 - e) * swap.dir;
     }
     if (k >= 1) { S.discZ = 0; S.offX = 0; const done = swap.done; swap = null; done && done(); }
   }
@@ -190,35 +191,51 @@
     $("now").classList.remove("in"); void $("now").offsetWidth; $("now").classList.add("in");
   }
 
-  function loadDisc(r) {
+  // fetch the disc picture without showing it yet
+  function fetchArt(r) {
     return new Promise((done) => {
-      if (deck) deck.state.silver = r.print === "silver" ? 1 : 0;
-      if (!r.disc) { deck && deck.setArt(null); $("deck").style.removeProperty("--art"); done(); return; }
+      if (!r.disc) { done(null); return; }
       const img = new Image();
-      img.onload = () => { deck && deck.setArt(img); done(); };
-      img.onerror = () => { deck && deck.setArt(null); done(); };
+      img.onload = () => done(img);
+      img.onerror = () => done(null);
       img.src = url(ROOT, r.disc);
-      $("deck").style.setProperty("--art", `url("${url(ROOT, r.disc)}")`);
     });
   }
+  function showArt(r, img) {
+    if (deck) { deck.state.silver = r.print === "silver" ? 1 : 0; deck.setArt(img); }
+    if (img) $("deck").style.setProperty("--art", `url("${img.src}")`); else $("deck").style.removeProperty("--art");
+  }
 
+  // People may tap through several recordings quickly. Only the latest pick
+  // counts: a swap already under way carries on and the disc that drops in is
+  // whatever was chosen last; nothing older plays.
+  let wanted = -1, seq = 0;
   function choose(i, autoplay) {
-    if (i === current || !list[i]) { if (autoplay) toggle(); return; }
-    const r = list[i], first = current < 0;
+    if (!list[i]) return;
+    if (i === current && !swap) { if (autoplay && audio.paused) toggle(); return; }
+    wanted = i;
+    const my = ++seq, r = list[i], first = current < 0;
     audio.pause();
-    const apply = () => {
+    const art = fetchArt(r);
+    const apply = () => art.then((img) => {
+      if (my !== seq) return;
       current = i;
+      showArt(r, img);
       audio.src = url(base, r.audio);
       showText(i);
       if (deck) deck.state.track = [Math.floor((i + 1) / 10) % 10, (i + 1) % 10];
       history.replaceState(null, "", `#${encodeURIComponent(r.id)}`);
-    };
-    const art = loadDisc(r);
-    if (first || !deck) { art.then(() => { apply(); placeButton(); wake(); }); return; }
-    art.then(() => {
-      swap = { t0: performance.now(), apply, done: () => { if (autoplay) audio.play().catch(() => {}); } };
-      wake();
     });
+    const finish = () => { if (my === seq && autoplay) audio.play().catch(() => {}); };
+    if (first || !deck) { apply().then(() => { placeButton(); wake(); finish(); }); return; }
+    if (swap) {
+      // already lifting out: just change what drops in. Already dropping in: lift it again.
+      if (!swap.loaded) { swap.apply = apply; swap.done = finish; return; }
+      // dropping in from one side: send it back out that way (the ease is symmetric, so k -> 1 - k keeps it in place)
+      const now = performance.now(), k = Math.min(1, (now - swap.t0) / SWAP_MS);
+      swap = { t0: now - (1 - k) * SWAP_MS, dir: -swap.dir, apply, done: finish };
+    } else swap = { t0: performance.now(), dir: 1, apply, done: finish };
+    wake();
   }
 
   function drawStack() {
