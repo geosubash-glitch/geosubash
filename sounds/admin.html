@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Edit sounds</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..700&family=Instrument+Sans:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../css/sounds.css">
+</head>
+<body>
+  <main class="ed">
+    <p><a class="linkish" href="./">Back to sounds</a></p>
+    <h1>Edit sounds</h1>
+    <p class="lead">Add a recording, change its details or take it down. Saving makes one commit to GitHub and the page updates in about a minute. Audio is uploaded exactly as you pick it.</p>
+
+    <section id="key-box">
+      <label for="key">Passkey</label>
+      <div class="row">
+        <input id="key" type="password" autocomplete="off" placeholder="GitHub fine-grained token">
+        <button class="btn" id="unlock" type="button">Unlock</button>
+      </div>
+      <p class="soft small" style="margin-top:8px">Kept only in this browser. <button class="linkish" id="forget" type="button" hidden>Forget passkey</button></p>
+      <p class="status" id="key-status"></p>
+    </section>
+
+    <div id="editor" hidden>
+      <h2>Recordings</h2>
+      <ul class="ed-list" id="list"></ul>
+      <p class="soft small size-note" id="size" style="margin-top:12px"></p>
+
+      <h2 id="form-title">Add a recording</h2>
+      <form class="ed-form" id="form" autocomplete="off">
+        <label for="f-audio">Audio file</label>
+        <input id="f-audio" name="audio" type="file" accept="audio/*,.m4a,.mp3,.wav,.flac,.ogg,.opus,.aac">
+        <p class="soft small" id="audio-info"></p>
+
+        <label for="f-title">Title</label>
+        <input id="f-title" name="title" type="text" required>
+
+        <div class="row">
+          <div>
+            <label for="f-type">Type</label>
+            <input id="f-type" name="type" type="text" list="types" placeholder="Ambience, Voice, Music…">
+            <datalist id="types"></datalist>
+          </div>
+          <div>
+            <label for="f-when">Date and time</label>
+            <input id="f-when" name="recorded" type="datetime-local">
+          </div>
+        </div>
+
+        <label for="f-place">Place</label>
+        <input id="f-place" name="place" type="text">
+
+        <label for="f-note">Note</label>
+        <textarea id="f-note" name="note"></textarea>
+
+        <label for="f-disc">Disc picture</label>
+        <input id="f-disc" type="file" accept="image/*">
+        <div class="crop" id="crop" hidden>
+          <canvas id="crop-c" width="660" height="660"></canvas>
+          <div>
+            <p class="soft small">Drag to move the picture. The circle is the disc; the middle stays clear like a real CD.</p>
+            <label for="zoom">Zoom</label>
+            <input id="zoom" type="range" min="1" max="4" step="0.01" value="1">
+            <p style="margin-top:12px"><button class="linkish" id="crop-clear" type="button">Remove picture</button></p>
+          </div>
+        </div>
+        <label class="check" style="margin-top:16px"><input id="f-silver" type="checkbox"> Let the dark parts of the picture show the silver disc</label>
+
+        <div class="row" style="margin-top:22px">
+          <button class="btn" id="f-submit" type="submit" style="flex:none">Add to list</button>
+          <button class="linkish" id="f-cancel" type="button" hidden style="flex:none">Cancel edit</button>
+        </div>
+        <p class="status" id="form-status"></p>
+      </form>
+
+      <div class="ed-save">
+        <button class="btn" id="save" type="button" disabled>Save to site</button>
+        <p class="status" id="save-status"></p>
+      </div>
+    </div>
+  </main>
+  <script src="../js/sounds-admin.js"></script>
+</body>
+</html>

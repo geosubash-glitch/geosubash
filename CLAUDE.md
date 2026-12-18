@@ -25,6 +25,8 @@
 - About-page shelf (music, books, photos) is `data/shelf.json` + `assets/shelf/`, edited by the
   owner at `/admin.html` with a GitHub fine-grained token (Contents: read & write, this repo
   only) kept in their browser. Never commit a token.
+- `/sounds/` is a separate sound library (not linked from or to the portfolio, no owner name on it): `data/sounds.json`,
+  `sounds/audio|discs/`, editor at `/sounds/admin.html`, WebGL deck in `js/sounds-deck.js`; spectrograms are made by ffmpeg in the deploy.
 - **Any project write-up, bio or story text must follow the `human-narrative` skill**
   (`.claude/skills/human-narrative/`). Only use facts from the uploads, READMEs or the owner.
 
