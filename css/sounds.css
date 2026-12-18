@@ -145,5 +145,22 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .crop canvas { width: 220px; height: 220px; background: var(--panel); touch-action: none; cursor: grab; }
 .crop input[type=range] { width: 100%; }
 @media (max-width: 560px) { .crop { grid-template-columns: 1fr; } .crop canvas { width: 100%; height: auto; aspect-ratio: 1; } }
-.ed-save { position: sticky; bottom: 0; margin-top: 36px; padding: 16px 0; background: var(--bg); border-top: 1px solid var(--line); }
+.ed-top { display: flex; justify-content: space-between; }
+.ed .gap { margin-top: 20px; }
+.ed .ed-form h2 { margin-top: 0; }
+.ed-form { margin-top: 28px; }
+/* one big target for the audio file */
+.pick { display: flex !important; align-items: center; gap: 14px; margin: 0 !important; padding: 18px; border: 1px dashed var(--line); cursor: pointer; transition: border-color var(--t-fast) ease; }
+.pick:hover, .pick.has { border-color: var(--ink); border-style: solid; }
+.pick input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.pick:focus-within { outline: 1px solid var(--ink); outline-offset: 3px; }
+.pick-btn { flex: none; border: 1px solid var(--ink); color: var(--ink); padding: 10px 16px; font-size: 15px; }
+.pick-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--mute); font-size: 14px; }
+.pick.has .pick-name { color: var(--ink); }
+.more { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 14px; }
+.more summary { cursor: pointer; font-size: 15px; }
+.bar { height: 2px; margin-top: 16px; background: var(--line); }
+.bar span { display: block; height: 100%; width: 0; background: var(--ink); transition: width var(--t-fast) ease; }
+.busy .ed button, .busy .ed input, .busy .ed textarea { pointer-events: none; }
+.busy .ed-form, .busy .ed-list { opacity: .7; }
 .size-note.warn { color: #d98a6a; }
