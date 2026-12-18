@@ -14,7 +14,7 @@
   <main class="ed">
     <p><a class="linkish" href="./">Back to sounds</a></p>
     <h1>Edit sounds</h1>
-    <p class="lead">Add a recording, change its details or take it down. Saving makes one commit to GitHub and the page updates in about a minute. Audio is uploaded exactly as you pick it.</p>
+    <p class="lead">Saved changes show on the page in about a minute.</p>
 
     <section id="key-box">
       <label for="key">Passkey</label>
@@ -43,7 +43,7 @@
         <div class="row">
           <div>
             <label for="f-type">Type</label>
-            <input id="f-type" name="type" type="text" list="types" placeholder="Ambience, Voice, Music…">
+            <input id="f-type" name="type" type="text" list="types" >
             <datalist id="types"></datalist>
           </div>
           <div>
@@ -63,13 +63,12 @@
         <div class="crop" id="crop" hidden>
           <canvas id="crop-c" width="660" height="660"></canvas>
           <div>
-            <p class="soft small">Drag to move the picture. The circle is the disc; the middle stays clear like a real CD.</p>
+            <p class="soft small">Drag to place it on the disc.</p>
             <label for="zoom">Zoom</label>
             <input id="zoom" type="range" min="1" max="4" step="0.01" value="1">
             <p style="margin-top:12px"><button class="linkish" id="crop-clear" type="button">Remove picture</button></p>
           </div>
         </div>
-        <label class="check" style="margin-top:16px"><input id="f-silver" type="checkbox"> Let the dark parts of the picture show the silver disc</label>
 
         <div class="row" style="margin-top:22px">
           <button class="btn" id="f-submit" type="submit" style="flex:none">Add to list</button>

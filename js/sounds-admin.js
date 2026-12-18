@@ -143,8 +143,8 @@
     if (audioFile.size > MAX_FILE) { status("audio-info", `${mb(audioFile.size)} is too big to upload here (GitHub takes up to about 90 MB per file).`, true); audioFile = null; return; }
     const a = new Audio(), u = URL.createObjectURL(audioFile);
     a.preload = "metadata";
-    a.onloadedmetadata = () => { audioDur = Math.round(a.duration || 0); status("audio-info", `${mb(audioFile.size)}, ${clock(audioDur)}. Uploaded as it is.`); URL.revokeObjectURL(u); };
-    a.onerror = () => { status("audio-info", `${mb(audioFile.size)}. This browser can't play this file, so visitors may not be able to either.`, true); URL.revokeObjectURL(u); };
+    a.onloadedmetadata = () => { audioDur = Math.round(a.duration || 0); status("audio-info", ""); URL.revokeObjectURL(u); };
+    a.onerror = () => { status("audio-info", "This file may not play in browsers.", true); URL.revokeObjectURL(u); };
     a.src = u;
     // fill the time from the file if empty (phones keep the recording time as the file date)
     if (!$("f-when").value && audioFile.lastModified) {
@@ -221,8 +221,8 @@
     const r = data.sounds[i];
     editing = i;
     $("f-title").value = r.title || ""; $("f-type").value = r.type || ""; $("f-place").value = r.place || "";
-    $("f-when").value = (r.recorded || "").slice(0, 16); $("f-note").value = r.note || ""; $("f-silver").checked = r.print === "silver";
-    status("audio-info", `Current file: ${r.audio}. Pick a new one only to replace it.`);
+    $("f-when").value = (r.recorded || "").slice(0, 16); $("f-note").value = r.note || "";
+    status("audio-info", "Leave empty to keep the current audio.");
     if (r.disc) {
       const img = new Image(); img.crossOrigin = "anonymous";
       img.onload = () => { pic = img; zoom = 1; px = py = .5; $("crop").hidden = false; drawCrop(); };
@@ -255,7 +255,7 @@
       recorded: when, duration: old.duration || 0,
       note: $("f-note").value.replace(/\r/g, "").trim(),
       audio: old.audio || "", disc: old.disc || "",
-      print: $("f-silver").checked ? "silver" : "full",
+      print: old.print || "full",
     };
     if (audioFile) {
       const ext = (audioFile.name.match(/\.[a-z0-9]+$/i) || [".m4a"])[0].toLowerCase();
