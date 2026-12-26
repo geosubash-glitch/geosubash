@@ -460,9 +460,9 @@ window.ASSETS = {
         "h": 1066
       },
       {
-        "src": "assets/web/audio-deck/gallery-15.webp?v=3ac23e5c",
+        "src": "assets/web/audio-deck/gallery-15.webp?v=41824651",
         "w": 1600,
-        "h": 1800
+        "h": 827
       }
     ]
   },

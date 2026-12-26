@@ -211,6 +211,7 @@ body.home #view { touch-action: none; }
 .pics { grid-column: 1 / 5; display: flex; gap: 8px; }
 .pics figure { min-width: 0; }
 .pics img, .chapter img { width: 100%; background: var(--panel); }
+.chapter video { display: block; width: 100%; height: auto; background: var(--panel); }
 .caption { margin-top: 8px; color: var(--mute); }
 
 .ends { display: flex; justify-content: space-between; gap: 24px; margin-top: var(--section); padding: 0 var(--pad); }
