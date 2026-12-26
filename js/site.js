@@ -173,7 +173,10 @@
   // and an optional short note before a part (p.notes, keyed by the uploaded part number)
   function boards(p) {
     const noted = new Set();
+    // clips placed in the story (block.clip) are shown there, not in the board
+    const inStory = new Set((p.story || []).filter((b) => b.clip != null).map((b) => b.clip));
     return p.slides.map((s, k) => {
+      if (inStory.has(k)) return "";
       const note = p.notes && p.notes[s.part] && !noted.has(s.part) ? p.notes[s.part] : null;
       if (note) noted.add(s.part);
       const head = note ? `<div class="board-note"><p class="label">${esc(note.label)}</p><p class="text">${esc(note.text)}</p></div>` : "";
@@ -206,6 +209,7 @@
           .map((g) => `<figure style="flex:${(g.w / g.h).toFixed(3)}">${image(g.src, p.title, { w: g.w, h: g.h })}</figure>`).join("");
         return `<div class="pics">${figs}</div>${block.caption ? `<p class="caption label">${esc(block.caption)}</p>` : ""}`;
       }
+      const clip = block.clip != null && p.slides[block.clip];
       const g = block.image != null && pic(block.image);
       const rows = (block.list || []).map(([k, v]) => `${k}: ${v}`).join("\n");
       return `
@@ -213,6 +217,7 @@
           <p class="label">${esc(block.label || "")}</p>
           <div class="text">${paragraphs(block.text)}</div>
           ${rows ? `<pre>${esc(rows)}</pre>` : ""}
+          ${clip ? `<figure><video data-src="${esc(asset(clip.src))}"${clip.webm ? ` data-webm="${esc(asset(clip.webm))}"` : ""} width="${clip.w}" height="${clip.h}" muted loop playsinline preload="none" aria-label="${esc(block.caption || p.title)}"></video>${block.caption ? `<figcaption class="caption label">${esc(block.caption)}</figcaption>` : ""}</figure>` : ""}
           ${g ? `<figure>${image(g.src, block.caption || p.title, { w: g.w, h: g.h })}${block.caption ? `<figcaption class="caption label">${esc(block.caption)}</figcaption>` : ""}</figure>` : ""}
         </div>`;
     }).join("");

@@ -198,6 +198,12 @@ window.PROJECTS = [
         "caption": "v2 board, rendered from the KiCad file"
       },
       {
+        "label": "",
+        "text": "",
+        "clip": 1,
+        "caption": "Turntable render"
+      },
+      {
         "images": [
           10,
           11
@@ -209,13 +215,13 @@ window.PROJECTS = [
           12,
           13
         ],
-        "caption": "The back, and the ESP32 antenna over a notch in the board edge"
+        "caption": "Back side and antenna"
       },
       {
         "label": "09, v2 screens",
-        "text": "Seventeen screens, drawn by the firmware's own drawing code at the panel's 128 by 64 pixels. The v2 firmware compiles but has not run on hardware yet.",
+        "text": "The v2 firmware draws seventeen screens at the panel's 128 by 64 pixels, using its own drawing code. It compiles but has not run on hardware yet.",
         "image": 14,
-        "caption": "Every v2 screen"
+        "caption": "Sixteen of the seventeen"
       },
       {
         "image": 2,
@@ -224,7 +230,6 @@ window.PROJECTS = [
         "text": "A Li-Po battery without charger noise in the audio, a synth mode, and a printed case."
       }
     ],
-    notes: { 2: { label: "Version 2", text: "The custom board from section 08, turning." } },
     links: { "Source code": "https://github.com/geosubash-glitch/ESP32-AUDIO-DECK" },
   },
   {
