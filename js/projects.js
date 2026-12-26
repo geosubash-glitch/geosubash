@@ -192,12 +192,39 @@ window.PROJECTS = [
         "caption": "Proposed key map and screen"
       },
       {
+        "label": "08, Version 2",
+        "text": "A second version puts everything on one custom board instead of two perfboards and loose modules. The charger runs the deck while it charges, the DAC gets its own quiet supply with a headphone amp after it, and there is no boost converter left to hum in the audio. Firmware goes in over USB. The schematic is finished; the board layout stopped short of the factory files and was never ordered.",
+        "image": 9,
+        "caption": "v2 board, rendered from the KiCad file"
+      },
+      {
+        "images": [
+          10,
+          11
+        ],
+        "caption": "Keys and the 1.3-inch OLED"
+      },
+      {
+        "images": [
+          12,
+          13
+        ],
+        "caption": "The back, and the ESP32 antenna over a notch in the board edge"
+      },
+      {
+        "label": "09, v2 screens",
+        "text": "Seventeen screens, drawn by the firmware's own drawing code at the panel's 128 by 64 pixels. The v2 firmware compiles but has not run on hardware yet.",
+        "image": 14,
+        "caption": "Every v2 screen"
+      },
+      {
         "image": 2,
         "caption": "Product label",
-        "label": "08, Next",
+        "label": "10, Next",
         "text": "A Li-Po battery without charger noise in the audio, a synth mode, and a printed case."
       }
     ],
+    notes: { 2: { label: "Version 2", text: "The custom board from section 08, turning." } },
     links: { "Source code": "https://github.com/geosubash-glitch/ESP32-AUDIO-DECK" },
   },
   {
