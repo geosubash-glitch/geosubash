@@ -378,6 +378,14 @@ window.ASSETS = {
         "video": true,
         "part": 1,
         "webm": "assets/web/audio-deck/slide-01.webm?v=d142ebe4"
+      },
+      {
+        "src": "assets/web/audio-deck/slide-02.mp4?v=51862a28",
+        "w": 1080,
+        "h": 1080,
+        "video": true,
+        "part": 2,
+        "webm": "assets/web/audio-deck/slide-02.webm?v=fe0e6cce"
       }
     ],
     "gallery": [
@@ -425,6 +433,36 @@ window.ASSETS = {
         "src": "assets/web/audio-deck/gallery-09.webp?v=a67023b3",
         "w": 1600,
         "h": 960
+      },
+      {
+        "src": "assets/web/audio-deck/gallery-10.webp?v=84cbf9a9",
+        "w": 1600,
+        "h": 1600
+      },
+      {
+        "src": "assets/web/audio-deck/gallery-11.webp?v=d4839799",
+        "w": 1600,
+        "h": 1066
+      },
+      {
+        "src": "assets/web/audio-deck/gallery-12.webp?v=ebd3d7f2",
+        "w": 1600,
+        "h": 1066
+      },
+      {
+        "src": "assets/web/audio-deck/gallery-13.webp?v=bb3e54f2",
+        "w": 1600,
+        "h": 1066
+      },
+      {
+        "src": "assets/web/audio-deck/gallery-14.webp?v=af4f6fd5",
+        "w": 1600,
+        "h": 1066
+      },
+      {
+        "src": "assets/web/audio-deck/gallery-15.webp?v=3ac23e5c",
+        "w": 1600,
+        "h": 1800
       }
     ]
   },
