@@ -995,5 +995,89 @@ window.ASSETS = {
         "h": 2844
       }
     ]
+  },
+  "sheet-lamp": {
+    "cover": "assets/web/sheet-lamp/cover.webp?v=1b471501",
+    "slides": [
+      {
+        "src": "assets/web/sheet-lamp/slide-01.webp?v=887c2516",
+        "w": 1920,
+        "h": 2000,
+        "part": 1
+      },
+      {
+        "src": "assets/web/sheet-lamp/slide-02.webp?v=e33de324",
+        "w": 1920,
+        "h": 2000,
+        "part": 1
+      },
+      {
+        "src": "assets/web/sheet-lamp/slide-03.webp?v=770f572c",
+        "w": 1920,
+        "h": 2000,
+        "part": 1
+      },
+      {
+        "src": "assets/web/sheet-lamp/slide-04.webp?v=962ae18c",
+        "w": 1920,
+        "h": 2000,
+        "part": 1
+      },
+      {
+        "src": "assets/web/sheet-lamp/slide-05.webp?v=30a0421f",
+        "w": 1920,
+        "h": 2000,
+        "part": 1
+      },
+      {
+        "src": "assets/web/sheet-lamp/slide-06.webp?v=f58d4b2b",
+        "w": 1920,
+        "h": 2000,
+        "part": 1
+      },
+      {
+        "src": "assets/web/sheet-lamp/slide-07.webp?v=eed16ebb",
+        "w": 1920,
+        "h": 2000,
+        "part": 1
+      },
+      {
+        "src": "assets/web/sheet-lamp/slide-08.webp?v=8c0c89fe",
+        "w": 1920,
+        "h": 2000,
+        "part": 1
+      },
+      {
+        "src": "assets/web/sheet-lamp/slide-09.webp?v=e2db1df6",
+        "w": 1920,
+        "h": 2000,
+        "part": 1
+      },
+      {
+        "src": "assets/web/sheet-lamp/slide-10.webp?v=b280dc93",
+        "w": 1920,
+        "h": 2000,
+        "part": 1
+      },
+      {
+        "src": "assets/web/sheet-lamp/slide-11.webp?v=a225e142",
+        "w": 1920,
+        "h": 2000,
+        "part": 1
+      },
+      {
+        "src": "assets/web/sheet-lamp/slide-12.webp?v=11ebead6",
+        "w": 1920,
+        "h": 2000,
+        "part": 1
+      },
+      {
+        "src": "assets/web/sheet-lamp/slide-13.webp?v=ed0f8850",
+        "w": 1920,
+        "h": 345,
+        "part": 1
+      }
+    ],
+    "gallery": []
   }
 };
