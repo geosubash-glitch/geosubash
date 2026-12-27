@@ -1000,79 +1000,79 @@ window.ASSETS = {
     "cover": "assets/web/sheet-lamp/cover.webp?v=1b471501",
     "slides": [
       {
-        "src": "assets/web/sheet-lamp/slide-01.webp?v=887c2516",
+        "src": "assets/web/sheet-lamp/slide-01.webp?v=95981f3f",
         "w": 1920,
         "h": 2000,
         "part": 1
       },
       {
-        "src": "assets/web/sheet-lamp/slide-02.webp?v=e33de324",
+        "src": "assets/web/sheet-lamp/slide-02.webp?v=2eed50fb",
         "w": 1920,
         "h": 2000,
         "part": 1
       },
       {
-        "src": "assets/web/sheet-lamp/slide-03.webp?v=770f572c",
+        "src": "assets/web/sheet-lamp/slide-03.webp?v=4af86ffa",
         "w": 1920,
         "h": 2000,
         "part": 1
       },
       {
-        "src": "assets/web/sheet-lamp/slide-04.webp?v=962ae18c",
+        "src": "assets/web/sheet-lamp/slide-04.webp?v=a5a21e42",
         "w": 1920,
         "h": 2000,
         "part": 1
       },
       {
-        "src": "assets/web/sheet-lamp/slide-05.webp?v=30a0421f",
+        "src": "assets/web/sheet-lamp/slide-05.webp?v=b7d0108f",
         "w": 1920,
         "h": 2000,
         "part": 1
       },
       {
-        "src": "assets/web/sheet-lamp/slide-06.webp?v=f58d4b2b",
+        "src": "assets/web/sheet-lamp/slide-06.webp?v=6f1461f2",
         "w": 1920,
         "h": 2000,
         "part": 1
       },
       {
-        "src": "assets/web/sheet-lamp/slide-07.webp?v=eed16ebb",
+        "src": "assets/web/sheet-lamp/slide-07.webp?v=a032e7aa",
         "w": 1920,
         "h": 2000,
         "part": 1
       },
       {
-        "src": "assets/web/sheet-lamp/slide-08.webp?v=8c0c89fe",
+        "src": "assets/web/sheet-lamp/slide-08.webp?v=cbda443e",
         "w": 1920,
         "h": 2000,
         "part": 1
       },
       {
-        "src": "assets/web/sheet-lamp/slide-09.webp?v=e2db1df6",
+        "src": "assets/web/sheet-lamp/slide-09.webp?v=25c4260b",
         "w": 1920,
         "h": 2000,
         "part": 1
       },
       {
-        "src": "assets/web/sheet-lamp/slide-10.webp?v=b280dc93",
+        "src": "assets/web/sheet-lamp/slide-10.webp?v=f3979ece",
         "w": 1920,
         "h": 2000,
         "part": 1
       },
       {
-        "src": "assets/web/sheet-lamp/slide-11.webp?v=a225e142",
+        "src": "assets/web/sheet-lamp/slide-11.webp?v=2d2afc1e",
         "w": 1920,
         "h": 2000,
         "part": 1
       },
       {
-        "src": "assets/web/sheet-lamp/slide-12.webp?v=11ebead6",
+        "src": "assets/web/sheet-lamp/slide-12.webp?v=5f688357",
         "w": 1920,
         "h": 2000,
         "part": 1
       },
       {
-        "src": "assets/web/sheet-lamp/slide-13.webp?v=ed0f8850",
+        "src": "assets/web/sheet-lamp/slide-13.webp?v=524de508",
         "w": 1920,
         "h": 345,
         "part": 1
