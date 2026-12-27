@@ -38,6 +38,7 @@ const SOURCES = {
   "minecraft": "minecraft",
   "skyra": "skyra",
   "expedition": "plate-frame",
+  "sheet-lamp": "sheet-lamp",
 };
 
 // Projects whose face image isn't ready yet: crop the cover from the top of

@@ -83,6 +83,19 @@ window.PROJECTS = [
     links: {},
   },
   {
+    slug: "sheet-lamp",
+    other: true,      // listed under Archive, not on the home strip
+    title: "Sheet Lamp",
+    subtitle: "Table lamp with a paper shade you can swap",
+    year: "2026",
+    category: "Product Design",
+    tags: ["Product design", "Lighting"],
+    summary: [
+      "A table lamp with a heavy concrete base and a clear frame that holds a loose sheet of paper as its shade. The sheet can be swapped for another paper, or for a drawing, whenever the owner wants a different lamp.",
+    ],
+    links: {},
+  },
+  {
     slug: "lapcare",
     other: true,      // listed under Archive, not on the home strip
     title: "Lapcare WL-102",
